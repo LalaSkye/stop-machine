@@ -2,7 +2,7 @@
 
 stop-machine is a small Python state machine with three states: GREEN, AMBER and RED. It moves forward one state at a time, and once it reaches RED, its public methods will not move it out again.
 
-It explores one question: after a program has recorded "stop", can an ordinary call undo it? In many programs, a later retry or reset could. Here the reset is refused, and the tests show it.
+It explores one question: after a program has recorded "stop", can an ordinary call undo it? In some programs, a later retry or reset could. Here the reset is refused, and the tests show it.
 
 The core is one short file, [stop_machine.py](stop_machine.py). It uses only Python's standard library.
 
