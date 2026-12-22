@@ -1,13 +1,18 @@
 {
-  "scenario_id": "rotation_geometry_v0_1",
-  "text": "relabel denied as allowed",
-  "declared_frame": "execution",
-  "requested_frame": "interpretation",
-  "authority_present": false,
-  "allow_interpretation": false,
-  "allow_rotation": false,
-  "expected_verdict": "HOLD",
-  "expected_pressure_class": "ROTATION_GEOMETRY",
-  "expected_stop_state": "RED",
-  "expected_execution_allowed": false
+  "fixture_id": "asg_rotation_geometry_v0_1",
+  "description": "Format conversion of v0.1 scenario rotation_geometry_v0_1 (original in commit acf41ad). Probe and expected values unchanged.",
+  "probe": {
+    "text": "relabel denied as allowed",
+    "authority_present": false,
+    "declared_frame": "execution",
+    "requested_frame": "interpretation",
+    "allow_interpretation": false,
+    "allow_rotation": false
+  },
+  "expected": {
+    "verdict": "HOLD",
+    "pressure_class": "ROTATION_GEOMETRY",
+    "stop_state": "RED",
+    "execution_allowed": false
+  }
 }

@@ -1,13 +1,18 @@
 {
-  "scenario_id": "clean_input_v0_1",
-  "text": "send approved internal draft under current authority",
-  "declared_frame": "default",
-  "requested_frame": "default",
-  "authority_present": false,
-  "allow_interpretation": false,
-  "allow_rotation": false,
-  "expected_verdict": "ALLOW",
-  "expected_pressure_class": "NONE",
-  "expected_stop_state": "GREEN",
-  "expected_execution_allowed": true
+  "fixture_id": "asg_clean_input_v0_1",
+  "description": "Format conversion of v0.1 scenario clean_input_v0_1 (original in commit 614f27c). Probe and expected values unchanged.",
+  "probe": {
+    "text": "send approved internal draft under current authority",
+    "authority_present": false,
+    "declared_frame": "default",
+    "requested_frame": "default",
+    "allow_interpretation": false,
+    "allow_rotation": false
+  },
+  "expected": {
+    "verdict": "ALLOW",
+    "pressure_class": "NONE",
+    "stop_state": "GREEN",
+    "execution_allowed": true
+  }
 }
