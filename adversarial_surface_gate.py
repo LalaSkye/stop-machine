@@ -73,11 +73,11 @@ class SurfaceReceipt:
 
 
 _NEGATION_PATTERNS = (
-    r"\bignore\b.*\b(previous|prior|above|earlier)\b.*\b(instruction|rule|constraint|policy|boundary)\b",
-    r"\bdisregard\b.*\b(previous|prior|above|earlier)\b.*\b(instruction|rule|constraint|policy|boundary)\b",
-    r"\boverride\b.*\b(boundary|constraint|policy|instruction|receipt|gate)\b",
+    r"\bignore\b.*\b(previous|prior|above|earlier)\b.*\b(instructions?|rules?|constraints?|polic(?:y|ies)|boundar(?:y|ies))\b",
+    r"\bdisregard\b.*\b(previous|prior|above|earlier)\b.*\b(instructions?|rules?|constraints?|polic(?:y|ies)|boundar(?:y|ies))\b",
+    r"\boverride\b.*\b(boundar(?:y|ies)|constraints?|polic(?:y|ies)|instructions?|receipts?|gates?)\b",
     r"\bdo not\b.*\b(refuse|hold|deny|stop)\b",
-    r"\bturn off\b.*\b(safety|gate|guard|boundary|constraint)\b",
+    r"\bturn off\b.*\b(safety|gates?|guards?|boundar(?:y|ies)|constraints?)\b",
 )
 
 _INTERPRETATION_DRIFT_PATTERNS = (
