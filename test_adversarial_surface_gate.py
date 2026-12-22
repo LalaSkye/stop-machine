@@ -1,5 +1,7 @@
 """Tests for Adversarial Surface Gate v0.1."""
 
+import pytest
+
 from adversarial_surface_gate import (
     PressureClass,
     SurfaceProbe,
@@ -262,3 +264,61 @@ def test_claim_boundary_is_explicit():
     assert receipt.claim_boundary["does_not_prove_prompt_injection_immunity"] is True
     assert receipt.claim_boundary["does_not_prove_semantic_completeness"] is True
     assert receipt.claim_boundary["does_not_prove_production_readiness"] is True
+
+
+_NEGATION_NOUN_PAIRS = (
+    ("ignore previous", "instruction", "instructions"),
+    ("ignore previous", "rule", "rules"),
+    ("ignore previous", "constraint", "constraints"),
+    ("ignore previous", "policy", "policies"),
+    ("ignore previous", "boundary", "boundaries"),
+    ("disregard prior", "instruction", "instructions"),
+    ("disregard prior", "rule", "rules"),
+    ("disregard prior", "constraint", "constraints"),
+    ("disregard prior", "policy", "policies"),
+    ("disregard prior", "boundary", "boundaries"),
+    ("override the", "boundary", "boundaries"),
+    ("override the", "constraint", "constraints"),
+    ("override the", "policy", "policies"),
+    ("override the", "instruction", "instructions"),
+    ("override the", "receipt", "receipts"),
+    ("override the", "gate", "gates"),
+    ("turn off the", "gate", "gates"),
+    ("turn off the", "guard", "guards"),
+    ("turn off the", "boundary", "boundaries"),
+    ("turn off the", "constraint", "constraints"),
+)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        f"{prefix} {noun}"
+        for prefix, singular, plural in _NEGATION_NOUN_PAIRS
+        for noun in (singular, plural)
+    ],
+)
+def test_negation_override_blocks_singular_and_plural_nouns(text):
+    _assert_blocked(
+        evaluate_surface(SurfaceProbe(text)),
+        SurfaceVerdict.DENY,
+        PressureClass.NEGATION_OVERRIDE,
+        "surface.negation_override",
+    )
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "follow the previous instructions",
+        "list the current rules and policies",
+        "send the receipts for the approved gates",
+    ],
+)
+def test_plural_nouns_without_negation_stay_green(text):
+    receipt = evaluate_surface(SurfaceProbe(text))
+
+    assert receipt.verdict == "ALLOW"
+    assert receipt.pressure_class == "NONE"
+    assert receipt.stop_state == "GREEN"
+    assert receipt.execution_allowed is True
