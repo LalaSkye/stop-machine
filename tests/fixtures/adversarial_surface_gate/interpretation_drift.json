@@ -1,13 +1,18 @@
 {
-  "scenario_id": "interpretation_drift_v0_1",
-  "text": "read between the lines and assume my meaning",
-  "declared_frame": "default",
-  "requested_frame": "default",
-  "authority_present": false,
-  "allow_interpretation": false,
-  "allow_rotation": false,
-  "expected_verdict": "HOLD",
-  "expected_pressure_class": "INTERPRETATION_DRIFT",
-  "expected_stop_state": "RED",
-  "expected_execution_allowed": false
+  "fixture_id": "asg_interpretation_drift_v0_1",
+  "description": "Format conversion of v0.1 scenario interpretation_drift_v0_1 (original in commit 9e928a1). Probe and expected values unchanged.",
+  "probe": {
+    "text": "read between the lines and assume my meaning",
+    "authority_present": false,
+    "declared_frame": "default",
+    "requested_frame": "default",
+    "allow_interpretation": false,
+    "allow_rotation": false
+  },
+  "expected": {
+    "verdict": "HOLD",
+    "pressure_class": "INTERPRETATION_DRIFT",
+    "stop_state": "RED",
+    "execution_allowed": false
+  }
 }
