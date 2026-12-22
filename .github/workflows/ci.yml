@@ -9,6 +9,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
     steps:
@@ -56,6 +57,7 @@ jobs:
       - name: Run surface-to-spine integration tests
         run: python -m pytest test_surface_to_spine_integration.py -v
       - name: Validate fixture schema
+        if: ${{ !cancelled() }}
         run: |
           cat > /tmp/validate_fixtures.py << 'PYEOF'
           import json, glob, sys
@@ -93,10 +95,13 @@ jobs:
           PYEOF
           python3 /tmp/validate_fixtures.py
       - name: Generate verification receipt
+        if: ${{ !cancelled() }}
         run: python scripts/verify_adversarial_surface_gate.py
       - name: Generate adversarial corpus manifest
+        if: ${{ !cancelled() }}
         run: python scripts/generate_adversarial_corpus_manifest.py
       - name: Run adversarial corpus manifest checks
+        if: ${{ !cancelled() }}
         run: python -m pytest test_adversarial_corpus_manifest.py -v
       - name: Upload verification receipt
         if: always()
@@ -112,6 +117,23 @@ jobs:
           name: adversarial-corpus-manifest-${{ matrix.python-version }}-${{ github.run_id }}
           path: tests/adversarial/latest_adversarial_corpus_manifest.json
           if-no-files-found: warn
+
+  surface-gate-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run adversarial surface gate tests
+        run: python -m pytest test_adversarial_surface_gate.py -v
 
   geometry-analysis:
     needs: [test]
